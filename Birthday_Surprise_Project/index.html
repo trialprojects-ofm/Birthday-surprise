@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Birthday</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+            transition: background 1s ease;
+        }
+
+        #startBtn {
+            padding: 18px 40px;
+            font-size: 32px;
+            cursor: pointer;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #ff66cc, #ff99ff);
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(255, 100, 200, 0.7);
+            transition: 0.3s;
+        }
+
+        #startBtn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 30px rgba(255, 150, 220, 0.9);
+        }
+
+        #countdown {
+            font-size: 120px;
+            font-weight: bold;
+            color: white;
+            display: none;
+            animation: glow 1s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #ffffff; }
+            to   { text-shadow: 0 0 40px #ff66cc; }
+        }
+
+        #message {
+            font-size: 70px;
+            font-weight: bold;
+            display: none;
+            color: #ff1493;
+            text-shadow: 0 0 30px white;
+            animation: pop 1s ease forwards;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.2); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            opacity: 0.9;
+            animation: fall 3s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body>
+
+<button id="startBtn">Start Surprise</button>
+<div id="countdown">10</div>
+<div id="message">🎉 Happy Birthday To You! 🎉</div>
+
+<audio id="song" src="birthday.mp3"></audio>
+
+<script>
+    const startBtn = document.getElementById("startBtn");
+    const countdownEl = document.getElementById("countdown");
+    const messageEl = document.getElementById("message");
+    const song = document.getElementById("song");
+
+    startBtn.onclick = () => {
+        startBtn.style.display = "none";
+        countdownEl.style.display = "block";
+
+        let time = 10;
+        countdownEl.textContent = time;
+
+        const timer = setInterval(() => {
+            time--;
+            countdownEl.textContent = time;
+
+            if (time <= 0) {
+                clearInterval(timer);
+                countdownEl.style.display = "none";
+
+                // Change background
+                document.body.style.background = "pink";
+                messageEl.style.display = "block";
+
+                // Play song AFTER countdown
+                song.play().catch(() => {});
+
+                startConfetti();
+            }
+        }, 1000);
+    };
+
+    function startConfetti() {
+        for (let i = 0; i < 200; i++) {
+            const confetti = document.createElement("div");
+            confetti.classList.add("confetti");
+            confetti.style.left = Math.random() * 100 + "vw";
+            confetti.style.backgroundColor =
+                "hsl(" + Math.random() * 360 + ", 100%, 50%)";
+            confetti.style.animationDuration =
+                (2 + Math.random() * 3) + "s";
+            document.body.appendChild(confetti);
+        }
+    }
+</script>
+
+</body>
+</html>
